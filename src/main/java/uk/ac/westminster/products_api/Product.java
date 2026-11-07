@@ -1,6 +1,6 @@
 package uk.ac.westminster.products_api;
 
-public class Product {
+public abstract class Product {
     public void setId(Long id) {
         this.id = id;
     }
@@ -24,6 +24,8 @@ public class Product {
         this.name = name;
         this.price = price;
     }
+
+    public abstract String getSummary();
 
     public Long getId() {return id;}
     // Without this getter, Jackson leaves "name" out of the JSON

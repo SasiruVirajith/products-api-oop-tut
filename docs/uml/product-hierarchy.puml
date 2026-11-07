@@ -1,13 +1,19 @@
 @startuml
 skinparam classAttributeIconSize 0
 
-class Product {
+abstract class Product {
   - id : Long
   - name : String
   - price : double
   + getId() : Long
   + getName() : String
   + getPrice() : double
+  + {abstract} getSummary() : String
+}
+
+interface Discountable {
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
 }
 
 class DigitalProduct {
@@ -15,6 +21,8 @@ class DigitalProduct {
   - fileSizeMB : double
   + getDownloadURL() : String
   + getFileSizeMB() : double
+  + getSummary() : String
+  + applyDiscount(rate : double) : void
 }
 
 class PhysicalProduct {
@@ -22,10 +30,15 @@ class PhysicalProduct {
   - dimensions : String
   + getWeightKg() : double
   + getDimensions() : String
+  + getSummary() : String
+  + applyDiscount(rate : double) : void
 }
 
 ' <|-- is the inheritance arrow. The PARENT goes on the left.
 Product <|-- DigitalProduct
 Product <|-- PhysicalProduct
+
+Discountable <|.. DigitalProduct
+Discountable <|.. PhysicalProduct
 
 @enduml

@@ -15,8 +15,9 @@ public class ProductController {
         return productService.getProductById(id).orElse(null);
     }
 
+    // Product is abstract now, so Jackson cannot build one from JSON. Use a concrete subclass for now (temporary fix).
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
@@ -28,6 +29,11 @@ public class ProductController {
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
+    }
+
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
     }
 
     @GetMapping("/products")
