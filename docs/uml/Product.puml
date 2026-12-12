@@ -1,7 +1,7 @@
 @startuml
 skinparam classAttributeIconSize 0
 
-class Product {
+abstract class Product {
 - id : Long
 - name : String
 - price : double
@@ -11,29 +11,49 @@ class Product {
 + setId(id : Long) : void
 + setName(name : String) : void
 + setPrice(price : double) : void
++ {abstract} getSummary() : String
 }
 
 class ProductService {
-- products : List<Product>
-- nextId : Long
-+ getAllProducts() : List<Product>
-+ getProductById(id : Long) : Optional<Product>
-+ addProduct(product : Product) : Product
-+ deleteProduct(id : Long) : void
-+ findByName(name : String) : List<Product>
-}
-
-class ProductController {
-- productService : ProductService
+- repository : ProductRepository
++ ProductService(repository : ProductRepository)
 + getAllProducts() : List<Product>
 + getProductById(id : Long) : Product
 + addProduct(product : Product) : Product
 + deleteProduct(id : Long) : void
++ findByName(name : String) : List<Product>
++ getAllSummaries() : List<String>
 }
 
-' ..> is a dependency: DASHED line, open arrow
-ProductController ..> ProductService
+class ProductController {
+- productService : ProductService
++ ProductController(productService : ProductService)
++ getAllProducts() : List<Product>
++ getProductById(id : Long) : Product
++ addProduct(product : DigitalProduct) : Product
++ deleteProduct(id : Long) : void
++ search(name : String) : List<Product>
++ getSummaries() : List<String>
+}
 
-' --> is an association: SOLID line
-ProductService --> Product
+interface ProductRepository {
++ findAll() : List<Product>
++ findById(id : Long) : Optional<Product>
++ save(product : Product) : Product
++ delete(id : Long) : void
+}
+
+class InMemoryProductRepository {
+- store : Map<Long, Product>
+- nextId : Long
++ InMemoryProductRepository()
++ findAll() : List<Product>
++ findById(id : Long) : Optional<Product>
++ save(product : Product) : Product
++ delete(id : Long) : void
+}
+
+ProductRepository <|.. InMemoryProductRepository
+ProductController ..> ProductService
+ProductService ..> ProductRepository
 @enduml

@@ -1,0 +1,3 @@
+ProductService.java applies Dependency Inversion by receiving the ProductRepository interface through its constructor, separating business behaviour from the storage implementation in InMemoryProductRepository.java.
+Constructor injection in ProductService.java and ProductController.java lets a test supply a fake ProductRepository to new ProductService(fakeRepository) and pass that service to new ProductController(service) without starting Spring or using reflection.
+Moving to a database would require a new ProductRepository implementation and changing which repository bean Spring selects, while ProductService.java, ProductController.java and their endpoint contracts would remain unchanged.

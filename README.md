@@ -9,46 +9,60 @@ This is **coursework for a university module**. It is not a product, a client pr
 Because of that:
 
 - The code follows the lab guides closely, so it is simple on purpose.
-- Nothing here is production ready. There is no database, no authentication and no proper error handling.
+- Nothing here is production ready. There is no database or authentication, and error handling covers missing products.
 - I do not plan to add features, accept contributions or provide support.
 
 ## What is in here
 
-The project starts as a small Spring Boot REST API and grows a little each week. At the moment it covers up to Tutorial 3.
+The project starts as a small Spring Boot REST API and grows a little each week. It now covers up to Tutorial 7.
 
 | Tutorial | Topic | What it adds |
 |---|---|---|
 | 1 | Getting started | Spring Boot project, first endpoints |
 | 2 | Encapsulation and UML | `Product`, `Customer` and `Address` classes, with UML diagrams |
 | 3 | Collections, generics and the service layer | `ProductService` holding a `List<Product>`, with endpoints to read, create, delete and search products |
+| 4 | Inheritance | Abstract `Product` with `DigitalProduct` and `PhysicalProduct` subclasses |
+| 5 | Polymorphism and interfaces | Product summaries and the `Discountable` contract |
+| 6 | Exceptions | `ProductNotFoundException` and a JSON 404 response for missing products |
+| 7 | Spring IoC and dependency injection | Constructor injection and a `ProductRepository` interface backed by `InMemoryProductRepository` |
 
-### Tutorial 3 endpoints
+### Product endpoints
 
-Products are kept in memory, so the list is empty every time the app restarts.
+Products are kept in a map in `InMemoryProductRepository`. Every restart restores the two seed products (the Clean Code e-book and iPhone); products added through the API last until the app stops.
 
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/products` | Returns all products |
 | GET | `/products/{id}` | Returns one product by id |
-| POST | `/products` | Creates a product. The service assigns the id, so send only `name` and `price` |
+| POST | `/products` | Saves a digital product. For a new product, omit `id` so the repository assigns it; send `name`, `price`, `downloadURL` and `fileSizeMB` |
 | DELETE | `/products/{id}` | Deletes a product by id |
 | GET | `/products/search?name=...` | Returns products whose name contains the text |
+| GET | `/products/summaries` | Returns summaries using the concrete product implementations |
 
-A known gap, left in on purpose for now: asking for an id that does not exist returns status 200 with an empty body, when it should be a 404. The module covers this properly in a later lecture.
+Fetching or deleting a missing product returns HTTP 404 with a JSON body containing `status`, `error` and `message`.
 
 ### Project structure
 
 ```
 src/main/java/uk/ac/westminster/products_api/
-    Product.java             the data class
-    ProductService.java      holds the list and the rules (no HTTP code)
-    ProductController.java   handles the web requests and calls the service
+    Product.java                   abstract product model
+    DigitalProduct.java            digital product behaviour
+    PhysicalProduct.java           physical product behaviour
+    ProductService.java            business operations (no storage field or HTTP code)
+    ProductController.java         web requests, constructor-injected service
+    ProductNotFoundException.java  missing-product exception
+    GlobalExceptionHandler.java    maps that exception to a JSON 404 response
+    repository/
+        ProductRepository.java          four-method storage contract
+        InMemoryProductRepository.java  map, id counter and seed data
 docs/uml/
     Product.puml             PlantUML source for the class diagram
     Product.png              the rendered class diagram
+DESIGN-NOTES.md               exactly three sentences justifying the refactor
+docs/TUTORIAL7-NOTES.md        exercise answers and verification results
 ```
 
-The controller depends on the service, and the service holds `Product` objects. Nothing points back from the service to the controller.
+The controller receives its service through its constructor, and the service receives the `ProductRepository` interface through its constructor. Spring supplies the single `@Repository` implementation at startup. Neither class constructs its own dependency.
 
 ## Running it
 
