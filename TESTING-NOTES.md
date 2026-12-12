@@ -1,0 +1,3 @@
+DigitalProductTest checks price updates and discount boundaries and exposed missing negative-price and invalid-discount validation, while InMemoryProductRepositoryTest checks ID assignment, missing lookups and deletion, and ProductControllerTest checks product JSON and the 404 handler.
+ProductServiceTest mocks ProductRepository to isolate list, lookup, save, delete, search and summary behaviour, so failures identify service behaviour or its repository interactions rather than real storage.
+JaCoCo measured 100% service line coverage (18/18 lines), while repository findAll and its existing-ID save branch, physical-product discount rules and other controller routes remain untested.

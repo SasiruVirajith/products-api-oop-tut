@@ -14,7 +14,7 @@ Because of that:
 
 ## What is in here
 
-The project starts as a small Spring Boot REST API and grows a little each week. It now covers up to Tutorial 7.
+The project starts as a small Spring Boot REST API and grows a little each week. It now covers up to Tutorial 8.
 
 | Tutorial | Topic | What it adds |
 |---|---|---|
@@ -25,6 +25,7 @@ The project starts as a small Spring Boot REST API and grows a little each week.
 | 5 | Polymorphism and interfaces | Product summaries and the `Discountable` contract |
 | 6 | Exceptions | `ProductNotFoundException` and a JSON 404 response for missing products |
 | 7 | Spring IoC and dependency injection | Constructor injection and a `ProductRepository` interface backed by `InMemoryProductRepository` |
+| 8 | Testing and code quality | Product and repository unit tests, isolated service tests with Mockito, MockMvc controller tests, and JaCoCo coverage |
 
 ### Product endpoints
 
@@ -75,6 +76,26 @@ You need Java and Maven (the Maven wrapper is included).
 On Windows, use `mvnw.cmd spring-boot:run`. You can also run `ProductsApiApplication` from IntelliJ.
 
 Then open Swagger UI at <http://localhost:8080/swagger-ui.html> to try the endpoints.
+
+## Testing
+
+Run the same command used by the marker:
+
+```powershell
+.\mvnw.cmd test
+```
+
+The suite has 22 tests: eight product tests, eight service tests, three repository tests, two controller web tests and the original application-context test. ProductServiceTest uses Mockito's `@Mock` and `@InjectMocks`; ProductControllerTest uses `@WebMvcTest` and `@MockitoBean`.
+
+Generate the coverage report with:
+
+```powershell
+.\mvnw.cmd verify
+```
+
+Open `target/site/jacoco/index.html`. Service line coverage is 100% (18/18 lines), above the guide's 70% target. Coverage measures code execution; the assertions and Mockito verifications check behaviour. The tests revealed and fixed missing validation for negative prices and digital-product discounts outside 0-20%.
+
+[TESTING-NOTES.md](TESTING-NOTES.md) contains the three-sentence justification. [Tutorial 8 exercise notes](docs/TUTORIAL8-NOTES.md) record the warm-up, deliberate failing-test experiments, coverage comparison and exit ticket; [the evidence folder](docs/evidence/tutorial8) contains actual Maven output, screenshots and coverage snapshots.
 
 ## Built with
 

@@ -10,6 +10,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price must not be negative");
+        }
         this.price = price;
     }
 

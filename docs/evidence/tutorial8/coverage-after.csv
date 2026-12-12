@@ -1,0 +1,16 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+,uk.ac.westminster.products_api.repository,InMemoryProductRepository,7,73,1,1,1,13,2,4,1,4
+,uk.ac.westminster.products_api,HelloController,8,3,0,0,3,1,3,1,3,1
+,uk.ac.westminster.products_api,ProductController,23,11,0,0,6,4,5,2,5,2
+,uk.ac.westminster.products_api,DigitalProduct,3,52,0,4,1,13,1,8,1,6
+,uk.ac.westminster.products_api,Customer,30,0,0,0,11,0,6,0,6,0
+,uk.ac.westminster.products_api,ProductNotFoundException,0,5,0,0,0,2,0,1,0,1
+,uk.ac.westminster.products_api,Product,7,38,0,2,3,14,2,7,2,6
+,uk.ac.westminster.products_api,PhysicalProduct,25,21,0,0,7,6,5,2,5,2
+,uk.ac.westminster.products_api,GlobalExceptionHandler,0,16,0,0,0,4,0,2,0,2
+,uk.ac.westminster.products_api,Address,24,0,0,0,9,0,5,0,5,0
+,uk.ac.westminster.products_api,ProductsApiApplication,5,3,0,0,2,1,1,1,1,1
+,uk.ac.westminster.products_api,Person,19,0,0,0,9,0,5,0,5,0
+,uk.ac.westminster.products_api,CustomerController,15,3,0,0,2,1,1,1,1,1
+,uk.ac.westminster.products_api,InfoController,2,3,0,0,1,1,1,1,1,1
+,uk.ac.westminster.products_api,ProductService,0,76,0,2,0,18,0,10,0,9

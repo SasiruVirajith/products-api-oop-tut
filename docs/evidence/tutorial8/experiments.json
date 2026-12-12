@@ -1,0 +1,42 @@
+{
+  "price-boundary-mutation": {
+    "exit_code": 1,
+    "expected_messages": [
+      "Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown"
+    ]
+  },
+  "missing-mockito-extension": {
+    "exit_code": 1,
+    "expected_messages": [
+      "NullPointerException",
+      "this.repository"
+    ]
+  },
+  "missing-mock-annotation": {
+    "exit_code": 1,
+    "expected_messages": [
+      "NullPointerException",
+      "this.repository"
+    ]
+  },
+  "unstubbed-prediction": "ProductNotFoundException: unstubbed Optional methods return Optional.empty()",
+  "unstubbed-lookup": {
+    "exit_code": 1,
+    "expected_messages": [
+      "ProductNotFoundException"
+    ]
+  },
+  "missing-save-call": {
+    "exit_code": 1,
+    "expected_messages": [
+      "Wanted but not invoked"
+    ]
+  },
+  "discount-boundary-mutation": {
+    "exit_code": 1,
+    "expected_messages": [
+      "IllegalArgumentException",
+      "Discount must be between 0 and 20%"
+    ]
+  }
+}
